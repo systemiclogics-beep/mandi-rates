@@ -32,6 +32,13 @@ jobs:
         id: check
         run: python health_check.py
 
+      - name: Broadcast Daily Rates to Public Telegram Channel
+        if: success()
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHANNEL_ID: ${{ secrets.TG_CHANNEL_ID }}
+        run: python telegram_broadcast.py
+
       - name: Send Daily Telegram Report
         if: always()
         env:

@@ -375,5 +375,38 @@ class TestNoticesSchema(unittest.TestCase):
                 self.assertIn("message", notice, f"Notice under {key} missing 'message'")
 
 
+class TestTelegramBroadcast(unittest.TestCase):
+    def test_format_broadcast_message(self):
+        import telegram_broadcast
+
+        sample = {
+            "generated_at": "19-12-2026 10:25:00",
+            "records": [
+                {
+                    "state": "Maharashtra",
+                    "market": "Lasalgaon",
+                    "commodity": "Onion",
+                    "min_price": 1400,
+                    "max_price": 2150,
+                    "modal_price": 1850,
+                    "arrival_date": "19-12-2026",
+                },
+                {
+                    "state": "Madhya Pradesh",
+                    "market": "Indore",
+                    "commodity": "Wheat",
+                    "min_price": 2400,
+                    "max_price": 2700,
+                    "modal_price": 2550,
+                    "arrival_date": "19-12-2026",
+                },
+            ],
+        }
+        msg = telegram_broadcast.format_broadcast_message(sample, today_str="19-12-2026")
+        self.assertIn("Lasalgaon (MH)", msg)
+        self.assertIn("Indore (MP)", msg)
+        self.assertIn("https://play.google.com/store/apps/details?id=com.bharatmandi.kisan", msg)
+
+
 if __name__ == "__main__":
     unittest.main()
