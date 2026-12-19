@@ -342,7 +342,7 @@ def generate_poster_png(
     f_mkt = _load_font(24, bold=False)
     f_price = _load_font(34, bold=True)
     f_badge = _load_font(26, bold=True)
-    f_footer = _load_font(28, bold=True)
+    f_footer = _load_font(23, bold=True)
 
     draw.text((52, 34), "BHARAT MANDI - DAILY BHAV", fill="#FFFFFF", font=f_title)
     draw.text(
@@ -406,10 +406,10 @@ def generate_poster_png(
     # Footer CTA
     footer_top = height - 115
     draw.rectangle([0, footer_top, width, height], fill="#14532D")
-    cta = "Download BharatMandi on Google Play  -  Free Mandi Rates & Weather"
+    cta = "Get BharatMandi on Google Play  |  Free Mandi Rates & Weather"
     bbox = draw.textbbox((0, 0), cta, font=f_footer)
     tw = bbox[2] - bbox[0]
-    draw.text(((width - tw) // 2, footer_top + 40), cta, fill="#FEF3C7", font=f_footer)
+    draw.text(((width - tw) // 2, footer_top + 42), cta, fill="#FEF3C7", font=f_footer)
 
     buf = io.BytesIO()
     img.save(buf, format="PNG", optimize=True)
