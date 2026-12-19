@@ -406,6 +406,43 @@ class TestTelegramBroadcast(unittest.TestCase):
         self.assertIn("Lasalgaon (MH)", msg)
         self.assertIn("Indore (MP)", msg)
         self.assertIn("https://play.google.com/store/apps/details?id=com.bharatmandi.kisan", msg)
+        self.assertLessEqual(len(msg), 1000)
+
+    def test_rain_alerts_tezi_mandi_and_poster(self):
+        import telegram_broadcast
+
+        today_recs = {
+            "records": [
+                {"state": "Maharashtra", "market": f"M{i}", "commodity": "Onion", "min_price": 1800, "max_price": 2200, "modal_price": 2000, "arrival_date": "19-12-2026"}
+                for i in range(4)
+            ]
+        }
+        prev_recs = {
+            "records": [
+                {"state": "Maharashtra", "market": f"M{i}", "commodity": "Onion", "min_price": 1500, "max_price": 1800, "modal_price": 1700, "arrival_date": "18-12-2026"}
+                for i in range(4)
+            ]
+        }
+        weather = {
+            "weather": {
+                "nashik": {"rain_prob": 75},
+                "indore": {"rain_prob": 20},
+                "pune": {"rain_prob": 65},
+            }
+        }
+        caption, rows, movers, rain = telegram_broadcast.build_broadcast_payload(
+            today_recs, weather_data=weather, prev_data=prev_recs, today_str="19-12-2026"
+        )
+        self.assertEqual(len(movers), 1)
+        self.assertEqual(movers[0]["diff"], 300)
+        self.assertEqual(rain, [("Nashik", 75), ("Pune", 65)])
+        self.assertIn("तेज़ी/मंदी", caption)
+        self.assertIn("बारिश अलर्ट", caption)
+        self.assertLessEqual(len(caption), 1000)
+
+        png = telegram_broadcast.generate_poster_png("19-12-2026", rows, movers, rain, 1700)
+        if png is not None:
+            self.assertTrue(png.startswith(b"\x89PNG"))
 
 
 if __name__ == "__main__":

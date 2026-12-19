@@ -23,7 +23,7 @@ jobs:
           python-version: '3.11'
 
       - name: Install Test Dependencies
-        run: pip install --quiet requests
+        run: pip install --quiet requests pillow
 
       - name: Run Unit Tests
         run: python -m unittest -v test_pipeline.py
@@ -37,7 +37,9 @@ jobs:
         env:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHANNEL_ID: ${{ secrets.TG_CHANNEL_ID }}
-        run: python telegram_broadcast.py
+        run: |
+          git fetch origin data --depth=6 || true
+          python telegram_broadcast.py
 
       - name: Send Daily Telegram Report
         if: always()
